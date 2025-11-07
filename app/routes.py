@@ -25,7 +25,9 @@ def compute_formula(request: ComputeRequest):
 
     try:
         result = fn(**request.inputs)
+        print(f"Computed {request.metric} with result: {result}")
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
     return {"metric": request.metric, "value": result}
+
